@@ -1,0 +1,6 @@
+{
+  "name": "ColdChain IoT Monitor",
+  "description": "Smart medication cold-chain monitoring system for rural clinics, simulating IoT refrigerators, thermal dynamics, excursion detection, and remote alerts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

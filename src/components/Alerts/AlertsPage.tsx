@@ -54,8 +54,8 @@ export const AlertsPage: React.FC<AlertsPageProps> = ({
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl font-bold text-slate-900 tracking-tight">Cold-Chain Excursion & Alert Console</h2>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <h2 className="text-lg font-semibold text-slate-900 tracking-tight">Cold-Chain Excursion & Alert Console</h2>
+          <p className="text-sm text-slate-500 mt-0.5">
             Audit log of WHO cold-chain temperature violations, power cuts, sensor faults, and nurse acknowledgments
           </p>
         </div>
@@ -75,7 +75,7 @@ export const AlertsPage: React.FC<AlertsPageProps> = ({
       </div>
 
       {/* Filter Toolbar */}
-      <div className="p-4 bg-white rounded-xl border border-slate-200/80 shadow-xs flex flex-wrap items-center justify-between gap-3 text-xs">
+      <div className="p-4 bg-white rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs">
         <div className="flex items-center gap-3 flex-wrap">
           {/* Status Tabs */}
           <div className="flex items-center bg-slate-100 p-0.5 rounded-lg">
@@ -130,7 +130,7 @@ export const AlertsPage: React.FC<AlertsPageProps> = ({
       </div>
 
       {/* Alerts Table */}
-      <div className="bg-white rounded-xl border border-slate-200/80 shadow-xs overflow-hidden">
+      <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 font-semibold uppercase tracking-wider text-[10px]">

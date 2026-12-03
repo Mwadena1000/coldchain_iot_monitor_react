@@ -1,6 +1,6 @@
 /**
- * Dashboard Dynamic Metric Summary Cards
- * Calculates totals, operational states, active alerts, and availability percentage.
+ * Dashboard Summary Cards
+ * Totals, operational states, active alerts and availability.
  */
 
 import React from 'react';
@@ -11,6 +11,39 @@ interface SummaryCardsProps {
   devices: Device[];
   alerts: ColdChainAlert[];
 }
+
+type Tone = 'slate' | 'emerald' | 'amber' | 'red' | 'blue';
+
+const toneStyles: Record<Tone, { icon: string; value: string }> = {
+  slate: { icon: 'bg-slate-100 text-slate-600', value: 'text-slate-900' },
+  emerald: { icon: 'bg-emerald-50 text-emerald-600', value: 'text-slate-900' },
+  amber: { icon: 'bg-amber-50 text-amber-600', value: 'text-amber-600' },
+  red: { icon: 'bg-red-50 text-red-600', value: 'text-red-600' },
+  blue: { icon: 'bg-blue-50 text-blue-600', value: 'text-blue-600' },
+};
+
+const StatCard: React.FC<{
+  label: string;
+  value: React.ReactNode;
+  hint: string;
+  icon: React.ElementType;
+  tone: Tone;
+  highlight?: boolean;
+}> = ({ label, value, hint, icon: Icon, tone, highlight }) => {
+  const styles = toneStyles[highlight ? tone : tone === 'amber' || tone === 'red' || tone === 'blue' ? 'slate' : tone];
+  return (
+    <div className="bg-white p-4 rounded-xl border border-slate-200">
+      <div className="flex items-center justify-between">
+        <span className="text-xs font-medium text-slate-500">{label}</span>
+        <span className={`w-8 h-8 rounded-lg flex items-center justify-center ${styles.icon}`}>
+          <Icon className="w-4 h-4" />
+        </span>
+      </div>
+      <p className={`mt-2 text-2xl font-semibold tabular-nums ${styles.value}`}>{value}</p>
+      <p className="mt-0.5 text-[11px] text-slate-400">{hint}</p>
+    </div>
+  );
+};
 
 export const SummaryCards: React.FC<SummaryCardsProps> = ({ devices, alerts }) => {
   const totalDevices = devices.length;
@@ -24,88 +57,13 @@ export const SummaryCards: React.FC<SummaryCardsProps> = ({ devices, alerts }) =
   const systemAvailability = totalDevices > 0 ? ((functionalDevices / totalDevices) * 100).toFixed(1) : '100.0';
 
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-      {/* Total Devices */}
-      <div className="bg-white p-3.5 rounded-xl border border-slate-200/80 shadow-xs flex flex-col justify-between">
-        <div className="flex items-center justify-between text-slate-500 mb-1">
-          <span className="text-[11px] font-semibold uppercase tracking-wider">Total Devices</span>
-          <Server className="w-4 h-4 text-slate-400" />
-        </div>
-        <div className="flex items-baseline justify-between mt-1">
-          <span className="text-2xl font-bold font-mono text-slate-900 tabular-nums">{totalDevices}</span>
-          <span className="text-[10px] text-slate-400 font-medium">Refrigerators</span>
-        </div>
-      </div>
-
-      {/* Online Devices */}
-      <div className="bg-white p-3.5 rounded-xl border border-slate-200/80 shadow-xs flex flex-col justify-between">
-        <div className="flex items-center justify-between text-slate-500 mb-1">
-          <span className="text-[11px] font-semibold uppercase tracking-wider">Online Fleet</span>
-          <Wifi className="w-4 h-4 text-emerald-500" />
-        </div>
-        <div className="flex items-baseline justify-between mt-1">
-          <span className="text-2xl font-bold font-mono text-emerald-600 tabular-nums">{onlineDevices}</span>
-          <span className="text-[10px] text-slate-400 font-medium font-mono">{onlineDevices}/{totalDevices} link</span>
-        </div>
-      </div>
-
-      {/* Warning State */}
-      <div className={`bg-white p-3.5 rounded-xl border shadow-xs flex flex-col justify-between ${
-        warningDevices > 0 ? 'border-amber-300 bg-amber-50/20' : 'border-slate-200/80'
-      }`}>
-        <div className="flex items-center justify-between text-slate-500 mb-1">
-          <span className="text-[11px] font-semibold uppercase tracking-wider">Warning</span>
-          <AlertTriangle className={`w-4 h-4 ${warningDevices > 0 ? 'text-amber-500' : 'text-slate-400'}`} />
-        </div>
-        <div className="flex items-baseline justify-between mt-1">
-          <span className={`text-2xl font-bold font-mono tabular-nums ${warningDevices > 0 ? 'text-amber-600' : 'text-slate-900'}`}>
-            {warningDevices}
-          </span>
-          <span className="text-[10px] text-slate-400 font-medium font-mono">2-8°C breach</span>
-        </div>
-      </div>
-
-      {/* Critical State */}
-      <div className={`bg-white p-3.5 rounded-xl border shadow-xs flex flex-col justify-between ${
-        criticalDevices > 0 ? 'border-red-300 bg-red-50/20' : 'border-slate-200/80'
-      }`}>
-        <div className="flex items-center justify-between text-slate-500 mb-1">
-          <span className="text-[11px] font-semibold uppercase tracking-wider">Critical</span>
-          <AlertOctagon className={`w-4 h-4 ${criticalDevices > 0 ? 'text-red-500 animate-pulse' : 'text-slate-400'}`} />
-        </div>
-        <div className="flex items-baseline justify-between mt-1">
-          <span className={`text-2xl font-bold font-mono tabular-nums ${criticalDevices > 0 ? 'text-red-600' : 'text-slate-900'}`}>
-            {criticalDevices}
-          </span>
-          <span className="text-[10px] text-slate-400 font-medium font-mono">&gt;10°C / &lt;-1°C</span>
-        </div>
-      </div>
-
-      {/* Active Alerts */}
-      <div className="bg-white p-3.5 rounded-xl border border-slate-200/80 shadow-xs flex flex-col justify-between">
-        <div className="flex items-center justify-between text-slate-500 mb-1">
-          <span className="text-[11px] font-semibold uppercase tracking-wider">Active Alerts</span>
-          <Bell className="w-4 h-4 text-blue-500" />
-        </div>
-        <div className="flex items-baseline justify-between mt-1">
-          <span className={`text-2xl font-bold font-mono tabular-nums ${activeAlertsCount > 0 ? 'text-blue-600' : 'text-slate-900'}`}>
-            {activeAlertsCount}
-          </span>
-          <span className="text-[10px] text-slate-400 font-medium">Unresolved</span>
-        </div>
-      </div>
-
-      {/* System Availability */}
-      <div className="bg-white p-3.5 rounded-xl border border-slate-200/80 shadow-xs flex flex-col justify-between">
-        <div className="flex items-center justify-between text-slate-500 mb-1">
-          <span className="text-[11px] font-semibold uppercase tracking-wider">Availability</span>
-          <CheckCircle className="w-4 h-4 text-emerald-500" />
-        </div>
-        <div className="flex items-baseline justify-between mt-1">
-          <span className="text-2xl font-bold font-mono text-slate-900 tabular-nums">{systemAvailability}%</span>
-          <span className="text-[10px] text-emerald-600 font-medium">Operational</span>
-        </div>
-      </div>
+    <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-4">
+      <StatCard label="Total devices" value={totalDevices} hint="Refrigerators" icon={Server} tone="slate" />
+      <StatCard label="Online" value={onlineDevices} hint={`${onlineDevices} of ${totalDevices} connected`} icon={Wifi} tone="emerald" />
+      <StatCard label="Warning" value={warningDevices} hint="Outside 2–8°C" icon={AlertTriangle} tone="amber" highlight={warningDevices > 0} />
+      <StatCard label="Critical" value={criticalDevices} hint="Above 10°C / below -1°C" icon={AlertOctagon} tone="red" highlight={criticalDevices > 0} />
+      <StatCard label="Active alerts" value={activeAlertsCount} hint="Unresolved" icon={Bell} tone="blue" highlight={activeAlertsCount > 0} />
+      <StatCard label="Availability" value={`${systemAvailability}%`} hint="Operational units" icon={CheckCircle} tone="emerald" />
     </div>
   );
 };

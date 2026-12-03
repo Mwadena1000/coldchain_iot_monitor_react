@@ -56,22 +56,22 @@ export const DeviceDetailModal: React.FC<DeviceDetailModalProps> = ({
   const deviceAlerts = alerts.filter(a => a.deviceId === device.deviceId && a.status !== 'RESOLVED');
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 backdrop-blur-xs p-3 md:p-6">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-[2px] p-3 md:p-6">
       <div className="w-full max-w-4xl max-h-[92vh] bg-white rounded-xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 bg-slate-900 text-white shrink-0">
+        <div className="flex items-center justify-between px-6 py-4 bg-white text-slate-900 border-b border-slate-200 shrink-0">
           <div>
             <div className="flex items-center gap-2">
               <h3 className="font-bold text-base leading-tight">{device.deviceName}</h3>
-              <span className="text-xs font-mono bg-slate-800 text-blue-400 px-2 py-0.5 rounded border border-slate-700">
+              <span className="text-xs font-mono bg-slate-100 text-slate-600 px-2 py-0.5 rounded">
                 {device.deviceId}
               </span>
             </div>
-            <p className="text-xs text-slate-400 mt-0.5">{device.location}</p>
+            <p className="text-xs text-slate-500 mt-0.5">{device.location}</p>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-md text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+            className="p-1.5 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
           >
             <X className="w-5 h-5" />
           </button>

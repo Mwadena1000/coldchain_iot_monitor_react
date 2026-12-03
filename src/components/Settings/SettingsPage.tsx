@@ -82,8 +82,8 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl font-bold text-slate-900 tracking-tight">System Configuration & Thresholds</h2>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <h2 className="text-lg font-semibold text-slate-900 tracking-tight">System Configuration & Thresholds</h2>
+          <p className="text-sm text-slate-500 mt-0.5">
             Configure WHO EPI temperature bounds, telemetry sampling intervals, and acoustic alert settings
           </p>
         </div>
@@ -122,10 +122,10 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
       {/* Settings Form */}
       <form onSubmit={handleSubmit} className="space-y-6">
         {/* Section 1: Temperature Thresholds */}
-        <div className="bg-white p-5 rounded-xl border border-slate-200/80 shadow-xs space-y-4">
+        <div className="bg-white p-5 rounded-xl border border-slate-200 space-y-4">
           <div className="flex items-center gap-2 border-b border-slate-100 pb-2">
             <ShieldCheck className="w-4 h-4 text-blue-600" />
-            <h3 className="font-bold text-xs text-slate-900 uppercase tracking-wider">
+            <h3 className="font-semibold text-sm text-slate-900">
               WHO EPI Cold-Chain Thresholds
             </h3>
           </div>
@@ -190,10 +190,10 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
         </div>
 
         {/* Section 2: IoT Telemetry & Sampling Interval */}
-        <div className="bg-white p-5 rounded-xl border border-slate-200/80 shadow-xs space-y-4">
+        <div className="bg-white p-5 rounded-xl border border-slate-200 space-y-4">
           <div className="flex items-center gap-2 border-b border-slate-100 pb-2">
             <Bell className="w-4 h-4 text-emerald-600" />
-            <h3 className="font-bold text-xs text-slate-900 uppercase tracking-wider">
+            <h3 className="font-semibold text-sm text-slate-900">
               Telemetry & Notification Preferences
             </h3>
           </div>

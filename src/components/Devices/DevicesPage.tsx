@@ -43,8 +43,8 @@ export const DevicesPage: React.FC<DevicesPageProps> = ({
       {/* Header & Filter Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl font-bold text-slate-900 tracking-tight">Refrigerator Fleet Management</h2>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <h2 className="text-lg font-semibold text-slate-900 tracking-tight">Refrigerator Fleet Management</h2>
+          <p className="text-sm text-slate-500 mt-0.5">
             Real-time status of all {devices.length} IoT monitored cold-chain storage units in rural health facilities
           </p>
         </div>

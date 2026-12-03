@@ -41,22 +41,22 @@ export const TestRunnerModal: React.FC<TestRunnerModalProps> = ({ isOpen, onClos
   const passedCount = results.filter(r => r.passed).length;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 backdrop-blur-xs p-3 md:p-6">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-[2px] p-3 md:p-6">
       <div className="w-full max-w-3xl max-h-[90vh] bg-white rounded-xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 bg-slate-900 text-white shrink-0">
+        <div className="flex items-center justify-between px-6 py-4 bg-white text-slate-900 border-b border-slate-200 shrink-0">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-lg bg-emerald-500/20 flex items-center justify-center text-emerald-400 border border-emerald-500/30">
               <ShieldCheck className="w-5 h-5" />
             </div>
             <div>
               <h3 className="font-semibold text-base leading-tight">System Verification & Unit Test Suite</h3>
-              <p className="text-xs text-slate-400">Automated verification of Section 17 core specifications</p>
+              <p className="text-xs text-slate-500">Automated verification of Section 17 core specifications</p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-1 rounded-md text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+            className="p-1 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
           >
             <X className="w-5 h-5" />
           </button>

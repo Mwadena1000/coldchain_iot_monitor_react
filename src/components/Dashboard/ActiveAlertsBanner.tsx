@@ -22,13 +22,14 @@ export const ActiveAlertsBanner: React.FC<ActiveAlertsBannerProps> = ({
 
   if (activeAlerts.length === 0) {
     return (
-      <div className="flex items-center justify-between p-3.5 bg-emerald-50/60 border border-emerald-200/80 rounded-xl text-emerald-800 text-xs">
-        <div className="flex items-center gap-2">
-          <CheckCircle className="w-4 h-4 text-emerald-600 shrink-0" />
-          <span className="font-semibold">All Cold-Chain Units Operating Nominally:</span>
-          <span className="text-emerald-700 hidden sm:inline">All 3 simulated vaccine fridges within WHO standard 2.0°C - 8.0°C range.</span>
+      <div className="flex items-center gap-3 px-4 py-3 bg-white border border-slate-200 rounded-xl text-xs">
+        <span className="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+          <CheckCircle className="w-4 h-4" />
+        </span>
+        <div>
+          <p className="font-semibold text-slate-900">All units operating normally</p>
+          <p className="text-slate-500 hidden sm:block">Every refrigerator is within the 2.0°C – 8.0°C range.</p>
         </div>
-        <span className="text-[11px] font-mono text-emerald-600">Continuous Monitoring Active</span>
       </div>
     );
   }
@@ -40,10 +41,10 @@ export const ActiveAlertsBanner: React.FC<ActiveAlertsBannerProps> = ({
         return (
           <div
             key={alert.alertId}
-            className={`flex flex-col sm:flex-row sm:items-center justify-between p-3.5 rounded-xl border shadow-xs gap-3 ${
+            className={`flex flex-col sm:flex-row sm:items-center justify-between p-4 rounded-xl border gap-3 ${
               isCritical 
-                ? 'bg-red-50 border-red-300 text-red-900 ring-1 ring-red-400/40' 
-                : 'bg-amber-50 border-amber-300 text-amber-900'
+                ? 'bg-red-50 border-red-200 text-red-900' 
+                : 'bg-amber-50 border-amber-200 text-amber-900'
             }`}
           >
             <div className="flex items-start gap-3">

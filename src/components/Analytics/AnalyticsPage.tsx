@@ -92,8 +92,8 @@ export const AnalyticsPage: React.FC<AnalyticsPageProps> = ({
       {/* Header & Controls */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl font-bold text-slate-900 tracking-tight">Cold-Chain Thermal Analytics</h2>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <h2 className="text-lg font-semibold text-slate-900 tracking-tight">Cold-Chain Thermal Analytics</h2>
+          <p className="text-sm text-slate-500 mt-0.5">
             Statistical analysis of storage temperatures, WHO compliance stability, and excursion metrics
           </p>
         </div>
@@ -153,37 +153,37 @@ export const AnalyticsPage: React.FC<AnalyticsPageProps> = ({
 
       {/* Dynamic Statistical KPI Cards */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-        <div className="p-3.5 bg-white rounded-xl border border-slate-200/80 shadow-xs">
+        <div className="p-3.5 bg-white rounded-xl border border-slate-200">
           <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">Min Recorded</span>
           <span className="text-xl font-bold font-mono text-blue-600 block mt-1 tabular-nums">{stats.min}</span>
           <span className="text-[10px] text-slate-400 block mt-0.5">Lowest valley</span>
         </div>
 
-        <div className="p-3.5 bg-white rounded-xl border border-slate-200/80 shadow-xs">
+        <div className="p-3.5 bg-white rounded-xl border border-slate-200">
           <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">Max Recorded</span>
           <span className="text-xl font-bold font-mono text-red-600 block mt-1 tabular-nums">{stats.max}</span>
           <span className="text-[10px] text-slate-400 block mt-0.5">Peak temperature</span>
         </div>
 
-        <div className="p-3.5 bg-white rounded-xl border border-slate-200/80 shadow-xs">
+        <div className="p-3.5 bg-white rounded-xl border border-slate-200">
           <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">Average Temp</span>
           <span className="text-xl font-bold font-mono text-slate-900 block mt-1 tabular-nums">{stats.avg}</span>
           <span className="text-[10px] text-slate-400 block mt-0.5">Mean core reading</span>
         </div>
 
-        <div className="p-3.5 bg-white rounded-xl border border-slate-200/80 shadow-xs">
+        <div className="p-3.5 bg-white rounded-xl border border-slate-200">
           <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">WHO Compliance</span>
           <span className="text-xl font-bold font-mono text-emerald-600 block mt-1 tabular-nums">{stats.timeInSafePct}%</span>
           <span className="text-[10px] text-slate-400 block mt-0.5">Time in 2.0°C-8.0°C</span>
         </div>
 
-        <div className="p-3.5 bg-white rounded-xl border border-slate-200/80 shadow-xs">
+        <div className="p-3.5 bg-white rounded-xl border border-slate-200">
           <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">Excursions</span>
           <span className="text-xl font-bold font-mono text-amber-600 block mt-1 tabular-nums">{stats.excursionCount}</span>
           <span className="text-[10px] text-slate-400 block mt-0.5">Threshold breaches</span>
         </div>
 
-        <div className="p-3.5 bg-white rounded-xl border border-slate-200/80 shadow-xs">
+        <div className="p-3.5 bg-white rounded-xl border border-slate-200">
           <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">Total Excursion</span>
           <span className="text-xl font-bold font-mono text-slate-800 block mt-1 tabular-nums">
             {Math.round(stats.totalExcursionDurationSec / 60)}m
@@ -193,7 +193,7 @@ export const AnalyticsPage: React.FC<AnalyticsPageProps> = ({
       </div>
 
       {/* Main Temperature Line Chart */}
-      <div className="p-5 bg-white rounded-xl border border-slate-200/80 shadow-xs space-y-3">
+      <div className="p-5 bg-white rounded-xl border border-slate-200 space-y-3">
         <div className="flex items-center justify-between">
           <div>
             <h3 className="font-bold text-sm text-slate-900">{selectedDevice.deviceName} ({selectedDevice.deviceId})</h3>

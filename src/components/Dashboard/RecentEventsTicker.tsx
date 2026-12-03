@@ -52,21 +52,19 @@ export const RecentEventsTicker: React.FC<RecentEventsTickerProps> = ({ events, 
   };
 
   return (
-    <div className="bg-white rounded-xl border border-slate-200/80 shadow-xs overflow-hidden">
-      <div className="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <Activity className="w-4 h-4 text-slate-500" />
-          <h4 className="font-semibold text-xs text-slate-800 uppercase tracking-wider">
-            Cold-Chain Event Audit Log
-          </h4>
-        </div>
-        <span className="text-[10px] font-mono text-slate-400">Live Telemetry Feed</span>
+    <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
+      <div className="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+        <h4 className="font-semibold text-sm text-slate-900">Recent activity</h4>
+        <span className="flex items-center gap-1.5 text-[11px] text-slate-400">
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+          Live
+        </span>
       </div>
 
       <div className="divide-y divide-slate-100">
         {displayEvents.length > 0 ? (
           displayEvents.map((evt) => (
-            <div key={evt.eventId} className="px-4 py-2.5 flex items-center justify-between text-xs hover:bg-slate-50/70 transition-colors">
+            <div key={evt.eventId} className="px-5 py-3 flex items-center justify-between text-xs hover:bg-slate-50 transition-colors">
               <div className="flex items-center gap-2.5 min-w-0 pr-3">
                 <div className="p-1 rounded-md bg-slate-100 shrink-0">
                   {getEventIcon(evt.eventType)}

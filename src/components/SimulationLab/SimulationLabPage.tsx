@@ -164,8 +164,8 @@ export const SimulationLabPage: React.FC<SimulationLabPageProps> = ({
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl font-bold text-slate-900 tracking-tight">Interactive Simulation Lab</h2>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <h2 className="text-lg font-semibold text-slate-900 tracking-tight">Interactive Simulation Lab</h2>
+          <p className="text-sm text-slate-500 mt-0.5">
             Test and stress-test the cold-chain telemetry pipeline with physical failure scenarios and thermal injection
           </p>
         </div>
@@ -193,7 +193,7 @@ export const SimulationLabPage: React.FC<SimulationLabPageProps> = ({
       </div>
 
       {/* Target Device Selector & Active Status Pill */}
-      <div className="p-4 bg-white rounded-xl border border-slate-200/80 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="p-4 bg-white rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
             Target Refrigerator:
@@ -238,10 +238,10 @@ export const SimulationLabPage: React.FC<SimulationLabPageProps> = ({
       {/* Control Panels Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
         {/* Panel 1: Temperature & Thermal Dynamics Controls */}
-        <div className="bg-white p-5 rounded-xl border border-slate-200/80 shadow-xs space-y-4">
+        <div className="bg-white p-5 rounded-xl border border-slate-200 space-y-4">
           <div className="flex items-center gap-2 border-b border-slate-100 pb-2">
             <Gauge className="w-4 h-4 text-blue-600" />
-            <h3 className="font-bold text-xs text-slate-900 uppercase tracking-wider">
+            <h3 className="font-semibold text-sm text-slate-900">
               Temperature Controls
             </h3>
           </div>
@@ -332,10 +332,10 @@ export const SimulationLabPage: React.FC<SimulationLabPageProps> = ({
         </div>
 
         {/* Panel 2: Hardware & Environmental Fault Toggles */}
-        <div className="bg-white p-5 rounded-xl border border-slate-200/80 shadow-xs space-y-4">
+        <div className="bg-white p-5 rounded-xl border border-slate-200 space-y-4">
           <div className="flex items-center gap-2 border-b border-slate-100 pb-2">
             <Layers className="w-4 h-4 text-amber-600" />
-            <h3 className="font-bold text-xs text-slate-900 uppercase tracking-wider">
+            <h3 className="font-semibold text-sm text-slate-900">
               Hardware & Environmental Toggles
             </h3>
           </div>
@@ -444,10 +444,10 @@ export const SimulationLabPage: React.FC<SimulationLabPageProps> = ({
         </div>
 
         {/* Panel 3: Engine Tuning & Timing */}
-        <div className="bg-white p-5 rounded-xl border border-slate-200/80 shadow-xs space-y-4">
+        <div className="bg-white p-5 rounded-xl border border-slate-200 space-y-4">
           <div className="flex items-center gap-2 border-b border-slate-100 pb-2">
             <Wind className="w-4 h-4 text-emerald-600" />
-            <h3 className="font-bold text-xs text-slate-900 uppercase tracking-wider">
+            <h3 className="font-semibold text-sm text-slate-900">
               Simulation Rate & Environment
             </h3>
           </div>
@@ -527,7 +527,7 @@ export const SimulationLabPage: React.FC<SimulationLabPageProps> = ({
       </div>
 
       {/* 9 Automated Scenario Presets Section */}
-      <div className="bg-white p-5 rounded-xl border border-slate-200/80 shadow-xs space-y-4">
+      <div className="bg-white p-5 rounded-xl border border-slate-200 space-y-4">
         <div className="flex items-center justify-between border-b border-slate-100 pb-3">
           <div className="flex items-center gap-2">
             <FlaskConical className="w-5 h-5 text-blue-600" />
